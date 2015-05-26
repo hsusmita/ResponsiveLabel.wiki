@@ -47,3 +47,13 @@ PatternTapResponder urlTapAction = ^(NSString *tappedString) {
 @{NSForegroundColorAttributeName:[UIColor cyanColor],NSUnderlineStyleAttributeName:[NSNumber
 numberWithInt:1],RLTapResponderAttributeName:urlTapAction}];
 ```
+
+### Custom Truncation Token
+
+```
+NSString *expansionToken = @"Read More ...";
+NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]initWithString:kExpansionToken attributes:@{NSForegroundColorAttributeName:[UIColor blueColor],NSFontAttributeName:self.customLabel.font}];
+[self.customLabel setAttributedTruncationToken:attribString withAction:^(NSString *tappedString) {
+  NSLog(@"Tap on truncation text");
+}];
+```
