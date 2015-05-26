@@ -48,7 +48,7 @@ PatternTapResponder urlTapAction = ^(NSString *tappedString) {
 numberWithInt:1],RLTapResponderAttributeName:urlTapAction}];
 ```
 
-### Custom Truncation Token
+#### Custom Truncation Token
 
 ```
 NSString *expansionToken = @"Read More ...";
@@ -60,9 +60,9 @@ NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]init
 [self.customLabel setText:str withTruncation:YES];
 ```
 
-### Pattern Detection
+#### Pattern Detection
 ```
-//Detects email in the text
+//Detects email in text
 NSString *emailRegexString = @"[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,4}";
 NSError *error;
 NSRegularExpression *regex = [[NSRegularExpression alloc]initWithPattern:emailRegexString
