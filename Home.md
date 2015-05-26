@@ -14,7 +14,7 @@ pod 'ResponsiveLabel', '~> 1.0.0'
 
 The following snippets explain the usage of public methods. These snippets assume an instance of ResponsiveLabel named "customLabel".
 
-1. HashTag Detection
+#### HashTag Detection
 ```
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder hashTagTapAction = ^(NSString *tappedString) {
@@ -22,5 +22,15 @@ PatternTapResponder hashTagTapAction = ^(NSString *tappedString) {
 };
 [self.customLabel enableHashTagDetectionWithAttributes:
 @{NSForegroundColorAttributeName:[UIColor redColor], RLTapResponderAttributeName:hashTagTapAction}];
-
 ```   
+
+#### Username Handle Detection
+
+```
+self.customLabel.userInteractionEnabled = YES;
+PatternTapResponder userHandleTapAction = ^(NSString *tappedString){
+ NSLog(@"Username Handler Tapped = %@",tappedString);
+}};
+[self.customLabel enableUserHandleDetectionWithAttributes:
+@{NSForegroundColorAttributeName:[UIColor grayColor],RLTapResponderAttributeName:userHandleTapAction}];
+```
