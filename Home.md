@@ -52,8 +52,23 @@ numberWithInt:1],RLTapResponderAttributeName:urlTapAction}];
 
 ```
 NSString *expansionToken = @"Read More ...";
+NSString *str = @"Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]initWithString:kExpansionToken attributes:@{NSForegroundColorAttributeName:[UIColor blueColor],NSFontAttributeName:self.customLabel.font}];
 [self.customLabel setAttributedTruncationToken:attribString withAction:^(NSString *tappedString) {
   NSLog(@"Tap on truncation text");
 }];
+[self.customLabel setText:str withTruncation:YES];
+```
+
+### Pattern Detection
+```
+//Detects email in the text
+NSString *emailRegexString = @"[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,4}";
+NSError *error;
+NSRegularExpression *regex = [[NSRegularExpression alloc]initWithPattern:emailRegexString
+                                                                 options:0
+                                                                   error:&error];
+PatternDescriptor *descriptor = [[PatternDescriptor alloc]initWithRegex:regex withSearchType:PatternSearchTypeAll 
+withPatternAttributes:@{NSForegroundColorAttributeName:[UIColor redColor]}];
+[self.customLabel enablePatternDetection:descriptor];
 ```
