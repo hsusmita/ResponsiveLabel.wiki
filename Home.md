@@ -1,5 +1,6 @@
 # ResponsiveLabel
 A UILabel subclass which responds to touch on specified patterns. It has the following features:
+
 1. It can detect pattern specified by regular expression and apply style like font, color etc.
 2. It allows to replace deafult ellipse with tappable attributed string to mark truncation
 3. Conveninece methods are provided to detect hashtags, username handler and URLs
@@ -30,7 +31,17 @@ PatternTapResponder hashTagTapAction = ^(NSString *tappedString) {
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder userHandleTapAction = ^(NSString *tappedString){
  NSLog(@"Username Handler Tapped = %@",tappedString);
-}};
+};
 [self.customLabel enableUserHandleDetectionWithAttributes:
 @{NSForegroundColorAttributeName:[UIColor grayColor],RLTapResponderAttributeName:userHandleTapAction}];
+```
+
+#### URL Detection
+self.customLabel.userInteractionEnabled = YES;
+PatternTapResponder urlTapAction = ^(NSString *tappedString) {
+ NSLog(@"URL Tapped = %@",tappedString);
+};
+[self.customLabel enableURLDetectionWithAttributes:
+@{NSForegroundColorAttributeName:[UIColor cyanColor],NSUnderlineStyleAttributeName:[NSNumber
+numberWithInt:1],RLTapResponderAttributeName:urlTapAction}];
 ```
