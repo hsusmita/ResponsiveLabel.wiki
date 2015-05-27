@@ -72,10 +72,8 @@ NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]init
 [self.customLabel setText:str withTruncation:YES];
 ```
 # Screenshots
-           
-![](https://cloud.githubusercontent.com/assets/3590619/7828584/f7ba853a-0452-11e5-9d6a-c9923d89ee8a.png)  
-![](https://cloud.githubusercontent.com/assets/3590619/7828632/b0425196-0453-11e5-911a-79d56e7a8539.png)
-
+ <img src="https://cloud.githubusercontent.com/assets/3590619/7828584/f7ba853a-0452-11e5-9d6a-c9923d89ee8a.png" width="400" display="inline-block">
+ <img src="https://cloud.githubusercontent.com/assets/3590619/7828632/b0425196-0453-11e5-911a-79d56e7a8539.png" width="400" display="inline-block">
 # References
 
 The underlying implementation of ResponsiveLabel is based on KILabel(https://github.com/Krelborn/KILabel).
