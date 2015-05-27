@@ -76,5 +76,8 @@ NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]init
 
 The underlying implementation of ResponsiveLabel is based on KILabel(https://github.com/Krelborn/KILabel).
 ResponsiveLabel is made flexible to enable detection of any pattern specified by regular expression.
-The following articles were helpful in enhancing the functionalities. http://www.cocoanetics.com/2015/03/customizing-uilabel-hyperlinks/
-http://www.cocoanetics.com/2015/03/tappable-uilabel-hyperlinks/ 
+
+The following articles were helpful in enhancing the functionalities. 
+
+* http://www.cocoanetics.com/2015/03/customizing-uilabel-hyperlinks/
+* http://www.cocoanetics.com/2015/03/tappable-uilabel-hyperlinks/ 
