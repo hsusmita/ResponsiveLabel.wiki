@@ -71,6 +71,9 @@ NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]init
 }];
 [self.customLabel setText:str withTruncation:YES];
 ```
+# Screenshots
+
+![](https://cloud.githubusercontent.com/assets/3590619/7828584/f7ba853a-0452-11e5-9d6a-c9923d89ee8a.png)
 
 # References
 
