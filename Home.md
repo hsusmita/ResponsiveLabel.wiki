@@ -74,6 +74,7 @@ NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]init
 # Screenshots
 
 ![](https://cloud.githubusercontent.com/assets/3590619/7828584/f7ba853a-0452-11e5-9d6a-c9923d89ee8a.png)
+![](https://cloud.githubusercontent.com/assets/3590619/7828632/b0425196-0453-11e5-911a-79d56e7a8539.png)
 
 # References
 
