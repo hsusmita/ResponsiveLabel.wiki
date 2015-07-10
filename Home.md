@@ -8,7 +8,7 @@ A UILabel subclass which responds to touch on specified patterns. It has the fol
 #Installation
 
 Add following lines in your pod file  
-pod 'ResponsiveLabel', '~> 1.0.1'
+pod 'ResponsiveLabel', '~> 1.0.2'
 
 #Usage
 
@@ -20,12 +20,13 @@ The following snippets explain the usage of public methods. These snippets assum
 NSString *emailRegexString = @"[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,4}";
 NSError *error;
 NSRegularExpression *regex = [[NSRegularExpression alloc]initWithPattern:emailRegexString
-                                                                 options:0
-                                                                   error:&error];
+options:0
+error:&error];
 PatternDescriptor *descriptor = [[PatternDescriptor alloc]initWithRegex:regex withSearchType:PatternSearchTypeAll 
 withPatternAttributes:@{NSForegroundColorAttributeName:[UIColor redColor]}];
 [self.customLabel enablePatternDetection:descriptor];
 ```
+
 #### String Detection
 ```
 self.customLabel.userInteractionEnabled = YES;
@@ -50,7 +51,7 @@ PatternTapResponder stringTapAction = ^(NSString *tappedString) {
 ```
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder hashTagTapAction = ^(NSString *tappedString) {
-  NSLog(@"HashTag Tapped = %@",tappedString);
+NSLog(@"HashTag Tapped = %@",tappedString);
 };
 [self.customLabel enableHashTagDetectionWithAttributes:
 @{NSForegroundColorAttributeName:[UIColor redColor], RLTapResponderAttributeName:hashTagTapAction}];
@@ -61,7 +62,7 @@ PatternTapResponder hashTagTapAction = ^(NSString *tappedString) {
 ```
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder userHandleTapAction = ^(NSString *tappedString){
- NSLog(@"Username Handler Tapped = %@",tappedString);
+NSLog(@"Username Handler Tapped = %@",tappedString);
 };
 [self.customLabel enableUserHandleDetectionWithAttributes:
 @{NSForegroundColorAttributeName:[UIColor grayColor],RLTapResponderAttributeName:userHandleTapAction}];
@@ -72,7 +73,7 @@ PatternTapResponder userHandleTapAction = ^(NSString *tappedString){
 ```
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder urlTapAction = ^(NSString *tappedString) {
- NSLog(@"URL Tapped = %@",tappedString);
+NSLog(@"URL Tapped = %@",tappedString);
 };
 [self.customLabel enableURLDetectionWithAttributes:
 @{NSForegroundColorAttributeName:[UIColor cyanColor],NSUnderlineStyleAttributeName:[NSNumber
@@ -86,13 +87,26 @@ NSString *expansionToken = @"Read More ...";
 NSString *str = @"Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]initWithString:kExpansionToken attributes:@{NSForegroundColorAttributeName:[UIColor blueColor],NSFontAttributeName:self.customLabel.font}];
 [self.customLabel setAttributedTruncationToken:attribString withAction:^(NSString *tappedString) {
-  NSLog(@"Tap on truncation text");
+NSLog(@"Tap on truncation text");
 }];
 [self.customLabel setText:str withTruncation:YES];
 ```
+#### Highlight Patterns when tapped
+To highlight patterns, one can set the attributes:RLHighlightedForegroundColorAttributeName and RLHighlightedBackgroundColorAttributeName.
+
+```
+self.customLabel.userInteractionEnabled = YES;
+PatternTapResponder userHandleTapAction = ^(NSString *tappedString){
+NSLog(@"Username Handler Tapped = %@",tappedString);
+};
+[self.customLabel enableUserHandleDetectionWithAttributes:
+@{NSForegroundColorAttributeName:[UIColor grayColor],RLHighlightedForegroundColorAttributeName:[UIColor greenColor],RLHighlightedBackgroundColorAttributeName:[UIColor blackColor],RLTapResponderAttributeName:userHandleTapAction}];
+```
+
 # Screenshots
- <img src="https://cloud.githubusercontent.com/assets/3590619/7828584/f7ba853a-0452-11e5-9d6a-c9923d89ee8a.png" width="400" display="inline-block">
- <img src="https://cloud.githubusercontent.com/assets/3590619/7828632/b0425196-0453-11e5-911a-79d56e7a8539.png" width="400" display="inline-block">
+<img src="https://cloud.githubusercontent.com/assets/3590619/7828584/f7ba853a-0452-11e5-9d6a-c9923d89ee8a.png" width="400" display="inline-block">
+<img src="https://cloud.githubusercontent.com/assets/3590619/7828632/b0425196-0453-11e5-911a-79d56e7a8539.png" width="400" display="inline-block">
+
 # References
 
 The underlying implementation of ResponsiveLabel is based on KILabel(https://github.com/Krelborn/KILabel).
