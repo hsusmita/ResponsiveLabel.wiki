@@ -91,8 +91,10 @@ NSLog(@"Tap on truncation text");
 }];
 [self.customLabel setText:str withTruncation:YES];
 ```
-#### Highlight Patterns when tapped
-To highlight patterns, one can set the attributes:RLHighlightedForegroundColorAttributeName and RLHighlightedBackgroundColorAttributeName.
+#### Highlight Patterns On Tap
+To highlight patterns, one can set the attributes:
+* RLHighlightedForegroundColorAttributeName
+* RLHighlightedBackgroundColorAttributeName
 
 ```
 self.customLabel.userInteractionEnabled = YES;
