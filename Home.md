@@ -81,7 +81,7 @@ numberWithInt:1],RLTapResponderAttributeName:urlTapAction}];
 ```
 
 #### Custom Truncation Token
-
+##### Set attributed string as truncation token
 ```
 NSString *expansionToken = @"Read More ...";
 NSString *str = @"Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
@@ -90,6 +90,12 @@ NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]init
 NSLog(@"Tap on truncation text");
 }];
 [self.customLabel setText:str withTruncation:YES];
+```
+##### Set image as truncation token
+```
+[self.customLabel setTruncationIndicatorImage:[UIImage imageNamed:@"more_image"] withSize:CGSizeMake(25, 5) andAction:^(NSString *tappedString) {
+    NSLog(@"tapped on image");
+ }];
 ```
 #### Highlight Patterns On Tap
 To highlight patterns, one can set the attributes:
