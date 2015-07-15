@@ -8,7 +8,7 @@ A UILabel subclass which responds to touch on specified patterns. It has the fol
 #Installation
 
 Add following lines in your pod file  
-pod 'ResponsiveLabel', '~> 1.0.2'
+pod 'ResponsiveLabel', '~> 1.0.3'
 
 #Usage
 
@@ -97,6 +97,9 @@ NSLog(@"Tap on truncation text");
     NSLog(@"tapped on image");
  }];
 ```
+##### Set from interface builder
+<img src="https://cloud.githubusercontent.com/assets/3590619/8694465/df3c1bce-2afc-11e5-9409-78e82e1f294c.png" display="inline-block">
+
 #### Highlight Patterns On Tap
 To highlight patterns, one can set the attributes:
 * RLHighlightedForegroundColorAttributeName
