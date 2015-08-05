@@ -131,4 +131,4 @@ The following articles were helpful in enhancing the functionalities.
 * http://www.cocoanetics.com/2015/03/customizing-uilabel-hyperlinks/
 * http://www.cocoanetics.com/2015/03/tappable-uilabel-hyperlinks/
 
-Keywords: Custom Truncation, Highlight Pattern, Highlight Hashtags, Highlight uerhandle
+Keywords: Custom Truncation, Highlight Pattern, Highlight Hashtags, Highlight userhandle
