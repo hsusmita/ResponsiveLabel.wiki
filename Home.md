@@ -1,8 +1,8 @@
-[![Version](https://img.shields.io/badge/pod-1.0.3-green.svg?style=flat)](https://cocoapods.org/pods/ResponsiveLabel)
+[![Version](https://img.shields.io/badge/pod-1.0.9-green.svg?style=flat)](https://cocoapods.org/pods/ResponsiveLabel/1.0.9/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](http://cocoapods.org/pods/ResponsiveLabel)
-[![Platform](https://img.shields.io/badge/platform-iOS-orange.svg?style=flat)](http://cocoadocs.org/docsets/ResponsiveLabel/1.0.3/)
+[![Platform](https://img.shields.io/badge/platform-iOS-orange.svg?style=flat)](http://cocoadocs.org/docsets/ResponsiveLabel)
 
-
+#ResponsiveLabel
 A UILabel subclass which responds to touch on specified patterns. It has the following features:
 
 1. It can detect pattern specified by regular expression and apply style like font, color etc.
@@ -12,14 +12,20 @@ A UILabel subclass which responds to touch on specified patterns. It has the fol
 #Installation
 
 Add following lines in your pod file  
-pod 'ResponsiveLabel', '~> 1.0.3'
+pod 'ResponsiveLabel', '~> 1.0.9'
 
 #Usage
 
-The following snippets explain the usage of public methods. These snippets assume an instance of ResponsiveLabel named "customLabel".
+The following snippets explain the usage of public methods. These snippets assume an instance of ResponsiveLabel named "customLabel". 
+```objc
+#import <ResponsiveLabel.h>
+```
+
+In interface builder, set the custom class of your UILabel to ResponsiveLabel. You may get an error message saying "error: IB Designables: Failed to update auto layout status: Failed to load designables from path (null)" This appears to be an issue with Xcode and Cocoapods and does not seem to cause any problems, but some have been able to fix it, see this [Stackoverflow question](http://stackoverflow.com/questions/28204108/ib-designables-failed-to-update-auto-layout-status-failed-to-load-designables) for more details.
+
 
 #### Pattern Detection
-```
+```objc
 //Detects email in text
 NSString *emailRegexString = @"[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,4}";
 NSError *error;
@@ -32,7 +38,7 @@ withPatternAttributes:@{NSForegroundColorAttributeName:[UIColor redColor]}];
 ```
 
 #### String Detection
-```
+```objc
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder tapResponder = ^(NSString *string) {
     NSLog(@"tapped = %@",string);
@@ -42,7 +48,7 @@ PatternTapResponder tapResponder = ^(NSString *string) {
 ```
 
 #### Array of String Detection
-```
+```objc
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder stringTapAction = ^(NSString *tappedString) {
     NSLog(@"tapped string = %@",tappedString);
@@ -52,7 +58,7 @@ PatternTapResponder stringTapAction = ^(NSString *tappedString) {
 ```
 
 #### HashTag Detection
-```
+```objc
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder hashTagTapAction = ^(NSString *tappedString) {
 NSLog(@"HashTag Tapped = %@",tappedString);
@@ -63,7 +69,7 @@ NSLog(@"HashTag Tapped = %@",tappedString);
 
 #### Username Handle Detection
 
-```
+```objc
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder userHandleTapAction = ^(NSString *tappedString){
 NSLog(@"Username Handler Tapped = %@",tappedString);
@@ -74,7 +80,7 @@ NSLog(@"Username Handler Tapped = %@",tappedString);
 
 #### URL Detection
 
-```
+```objc
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder urlTapAction = ^(NSString *tappedString) {
 NSLog(@"URL Tapped = %@",tappedString);
@@ -88,7 +94,7 @@ To highlight patterns, one can set the attributes:
 * RLHighlightedForegroundColorAttributeName
 * RLHighlightedBackgroundColorAttributeName
 
-```
+```objc
 self.customLabel.userInteractionEnabled = YES;
 PatternTapResponder userHandleTapAction = ^(NSString *tappedString){
 NSLog(@"Username Handler Tapped = %@",tappedString);
@@ -98,7 +104,9 @@ NSLog(@"Username Handler Tapped = %@",tappedString);
 ```
 #### Custom Truncation Token
 ##### Set attributed string as truncation token
-```
+##### Deprecated in 1.0.9
+
+```objc
 NSString *expansionToken = @"Read More ...";
 NSString *str = @"Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]initWithString:kExpansionToken attributes:@{NSForegroundColorAttributeName:[UIColor blueColor],NSFontAttributeName:self.customLabel.font}];
@@ -107,9 +115,23 @@ NSLog(@"Tap on truncation text");
 }];
 [self.customLabel setText:str withTruncation:YES];
 ```
+
+##### Latest introduced on 1.0.9
+
+```objc
+NSString *expansionToken = @"Read More ...";
+NSString *str = @"Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+PatternTapResponder tap = ^(NSString *string) {
+   NSLog(@"Tap on truncation text");
+  }
+NSMutableAttributedString *attribString = [[NSMutableAttributedString alloc]initWithString:kExpansionToken attributes:@{NSForegroundColorAttributeName:[UIColor blueColor],NSFontAttributeName:self.customLabel.font,RLTapResponderAttributeName:tap}];
+[self.customLabel setAttributedTruncationToken:attribString];
+[self.customLabel setText:str withTruncation:YES];
+```
+
 ##### Set image as truncation token
 The height of image size should be approximately equal to or less than the font height. Otherwise the image will not be rendered properly
-```
+```objc
 [self.customLabel setTruncationIndicatorImage:[UIImage imageNamed:@"more_image"] withSize:CGSizeMake(25, 5) andAction:^(NSString *tappedString) {
     NSLog(@"tapped on image");
  }];
@@ -130,5 +152,3 @@ The following articles were helpful in enhancing the functionalities.
 
 * http://www.cocoanetics.com/2015/03/customizing-uilabel-hyperlinks/
 * http://www.cocoanetics.com/2015/03/tappable-uilabel-hyperlinks/
-
-Keywords: Custom Truncation, Highlight Pattern, Highlight Hashtags, Highlight userhandle
